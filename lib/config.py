@@ -172,11 +172,11 @@ def edit_config(cfg):
             inp = int(inp)
             try:
                 (key, lbl) = configs[inp]
-                print(style_field(lbl, get_cfg_value(cfg, key)))
-                val = str(user_input("Enter new value, [ENTER] for nothing: "))
             except IndexError:
                 print("configuration not found!")
-            finally:
+            else:
+                print(style_field(lbl, get_cfg_value(cfg, key)))
+                val = str(user_input("Enter new value, [ENTER] for nothing: "))
                 if val != "x" and val != "":
                     cfg = set_cfg_value(cfg, key, val)
 
